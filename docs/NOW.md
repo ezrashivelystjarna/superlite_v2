@@ -4,7 +4,7 @@ Last updated 2026-12-28. Read this first, then `CLAUDE.md`. Why things are the w
 
 ## Not done
 
-- **The site moved from GitHub Pages to Cloudflare on 2026-12-28.** GitHub Pages still gets every build as the way back. Switch it off a week later: remove the `deploy` job and the upload step from `.github/workflows/deploy.yml`.
+- **The site moved from GitHub Pages to Cloudflare on 2026-12-28.** GitHub Pages still gets every build as the way back. Switch it off a week later: remove the `deploy` job and the upload step from `.github/workflows/deploy.yml`. Before that, make the look admin read the Cloudflare site: it is a Worker in the same zone, so its `fetch` of the site still reaches GitHub (compatibility flag `global_fetch_strictly_public`, then test and redeploy the admin).
 - **Branch `docs/handoff-2026-12-21` not merged on purpose:** `docs/NOW.md` replaces it, and its `npm ci` advice conflicts with main. Delete it when convenient.
 - **CI still runs `npm install`, not `npm ci`** (`.github/workflows/deploy.yml`), because `npm ci` fails on the current lock file.
 
