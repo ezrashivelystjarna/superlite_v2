@@ -21,6 +21,9 @@
     "not_found_handling": "none"
   },
 
+  // The public site's Worker (../wrangler.jsonc). The live pages are read from it, not over the web.
+  "services": [{ "binding": "SITE", "service": "ezrashively-site" }],
+
   "durable_objects": { "bindings": [{ "name": "DRAFTS", "class_name": "Drafts" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Drafts"] }],
 

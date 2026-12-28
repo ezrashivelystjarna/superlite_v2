@@ -149,6 +149,8 @@ test('the committed config: no second address, no private values, aimed at the l
   assert.equal(config.assets.run_worker_first, true);
   assert.match(config.build.command, /--deploy$/);
   assert.equal(config.vars.GITHUB_BRANCH, 'main');
+  const site = JSON.parse(readFileSync(`${adminDir}/../wrangler.jsonc`, 'utf8').replace(/^\s*\/\/.*$/gm, ''));
+  assert.deepEqual(config.services, [{ binding: 'SITE', service: site.name }]);
   assert.equal(config.observability.logs.invocation_logs, false);
   assert.equal(config.observability.traces.enabled, false);
   const secret = ['ACCESS_TEAM_DOMAIN', 'ACCESS_AUD', 'ALLOWED_EMAIL', 'GITHUB_TOKEN'];

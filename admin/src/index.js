@@ -88,7 +88,7 @@ const API = {
 async function route(request, env, settings) {
   const url = new URL(request.url);
   if (url.pathname.startsWith('/cdn-cgi/')) throw new Refusal(404, 'not-found', 'There is nothing here.');
-  if (!/^\/+_admin(\/|$)/i.test(decodePath(url.pathname))) return sitePage(request, settings, env.ASSETS);
+  if (!/^\/+_admin(\/|$)/i.test(decodePath(url.pathname))) return sitePage(request, settings, env);
 
   const handler = Object.hasOwn(API, `${request.method} ${url.pathname}`) ? API[`${request.method} ${url.pathname}`] : null;
   if (handler) return handler({ request, env, settings, url });

@@ -62,6 +62,7 @@ To practise without touching the live site, set `GITHUB_BRANCH` to `look-practic
 - Cloudflare asks for a login, and the Worker then checks that login itself on every request: who signed it, who it is for, when it ends, and whose it is.
 - The style sheet is made inside the Worker from a checked look. It never accepts one from the browser.
 - A publish must come from the admin page itself, and is refused if the look changed in the meantime.
+- It reads the live pages straight from the site's own Worker (`SITE` in `wrangler.jsonc`), so that Worker (`../wrangler.jsonc`) must be deployed before the admin.
 - It can only show pages of this one site or its practice copy, always behind the same login, and tells search engines and browsers to keep nothing.
 - The GitHub key stays inside the Worker and is never sent to the page or the log.
 

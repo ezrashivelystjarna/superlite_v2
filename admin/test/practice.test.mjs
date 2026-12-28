@@ -57,6 +57,7 @@ test('publishing to the live branch: the live site is shown, even with a copy ly
   try {
     assert.match(await (await live.ask('/about/')).text(), /Live/);
     assert.deepEqual(asked, ['https://ezrashively.com/about/']);
+    assert.ok(live.outgoing.filter(({ url }) => url.startsWith('https://ezrashively.com')).every(({ direct }) => direct), 'the site was read over the web');
   } finally { await live.stop(); }
 });
 

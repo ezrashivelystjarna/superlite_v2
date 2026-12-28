@@ -208,12 +208,17 @@ export async function startAdmin({ settings = {}, site, assets = join(adminDir, 
       assetConfig: { html_handling: 'none', not_found_handling: 'none' },
     },
     handleStructuredLogs: ({ message }) => logs.push(message),
+    serviceBindings: {
+      SITE: async (request) => {
+        outgoing.push({ url: request.url, headers: Object.fromEntries(request.headers), direct: true });
+        return site ? site(request) : new Response('the tests gave no site', { status: 599 });
+      },
+    },
     async outboundService(request) {
       const url = new URL(request.url);
       outgoing.push({ url: request.url, headers: Object.fromEntries(request.headers) });
       if (url.host === TEAM && url.pathname === '/cdn-cgi/access/certs') return logins.jwks ? answer(logins.jwks) : new Response('down', { status: 500 });
       if (url.origin === 'https://api.github.com') return github.handle(request);
-      if (url.origin === 'https://ezrashively.com' && site) return site(request);
       return new Response(`the tests do not know ${url.host}`, { status: 599 });
     },
   }));

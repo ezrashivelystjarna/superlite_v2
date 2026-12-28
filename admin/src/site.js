@@ -6,15 +6,15 @@ import { Refusal, send } from './respond.js';
 const SITE_HOSTS = new Set([new URL(SITE_ORIGIN).host, `www.${new URL(SITE_ORIGIN).host}`]);
 const LINKS = ['href', 'src', 'poster', 'data', 'action'];
 
-export async function sitePage(request, settings, assets) {
+export async function sitePage(request, settings, env) {
   if (request.method !== 'GET' && request.method !== 'HEAD') throw new Refusal(405, 'read-only', 'This page can only be looked at.');
   // Joined as text, not resolved: resolving "//other.example/" would leave the site.
   const target = new URL(SITE_ORIGIN + new URL(request.url).pathname);
   if (target.origin !== SITE_ORIGIN) throw new Refusal(400, 'not-the-site', 'That is not a page of the site.');
 
   const { status = 200, type = 'application/octet-stream', body, location } = settings.GITHUB_BRANCH === LIVE_BRANCH
-    ? await liveFile(target)
-    : await practiceFile(target.pathname, request.method, assets);
+    ? await liveFile(target, env.SITE)
+    : await practiceFile(target.pathname, request.method, env.ASSETS);
   if (location) return send(null, { status: 302, headers: { location } });
 
   const shown = request.method === 'HEAD' ? null : body;
@@ -25,11 +25,13 @@ export async function sitePage(request, settings, assets) {
   return shown ? addPanel(page, target, nonce) : page;
 }
 
-async function liveFile(target) {
+// Asks the site's own Worker directly (the SITE binding). An ordinary fetch of the address would skip that Worker,
+// because both live in the same Cloudflare zone, and read whatever older server the DNS records still name.
+async function liveFile(target, site) {
   let upstream;
   try {
     // Nothing of the visitor's request is passed on: no login token, no cookie, no query.
-    upstream = await fetch(target, { redirect: 'manual', signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'look-admin' } });
+    upstream = await site.fetch(target.href, { redirect: 'manual', signal: AbortSignal.timeout(20_000), headers: { 'user-agent': 'look-admin', 'accept-encoding': 'identity' } });
   } catch {
     throw new Refusal(502, 'site-down', 'The live site did not answer.');
   }
