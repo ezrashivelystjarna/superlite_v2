@@ -40,7 +40,6 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
       # The old home, kept up to date as the way back until it is switched off.
-
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:

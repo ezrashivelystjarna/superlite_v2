@@ -4,7 +4,7 @@
 
 **Audience:** Content creators and maintainers.
 
-**Scope:** Local development (Astro) and GitHub Pages deployment.
+**Scope:** Local development (Astro) and deployment to Cloudflare.
 
 ---
 
@@ -14,7 +14,7 @@
 - **Repo folder:** `superlite_v2`
 - **Framework:** Astro v5.16
 - **Styling:** TailwindCSS v4
-- **Deployment:** GitHub Pages (Static)
+- **Deployment:** Cloudflare (static files), sent there by GitHub Actions
 - **Node version:** `v20` (Recommended)
 - **Docs:** `docs/WEBSITE_RUNBOOK.md`
 
@@ -117,7 +117,7 @@ This layout uses a **Two-Location Strategy** for images to maximize performance 
 
 ## 7) Deployment
 
-The site is deployed via **GitHub Actions**.
+The site is built by **GitHub Actions** and served by **Cloudflare**.
 
 1.  **Commit & Push:**
     ```powershell
@@ -134,7 +134,7 @@ The site is deployed via **GitHub Actions**.
 
 ## 8) Removing Posts Safely
 
-When you need to remove one or more posts (for example, test posts) follow this safe, repeatable procedure. This preserves a rollback path and ensures the live GitHub Pages site is updated cleanly.
+When you need to remove one or more posts (for example, test posts) follow this safe, repeatable procedure. This preserves a rollback path and ensures the live site is updated cleanly.
 
 1. Create a backup branch (remote)
 
@@ -186,12 +186,12 @@ git commit -m "chore(content): remove post <post-slug> (backed up)"
 git push origin main
 ```
 
-Why: the repository's GitHub Actions will run the build and deploy the fresh `dist/` output to Pages. The workflow in `.github/workflows/deploy.yml` builds from `src`/`public` at push time, so removing canonical sources is sufficient.
+Why: the repository's GitHub Actions will run the build and deploy the fresh `dist/` output to Cloudflare. The workflow in `.github/workflows/deploy.yml` builds from `src`/`public` at push time, so removing canonical sources is sufficient.
 
 6. Monitor GitHub Actions and verify the site
 
-- Watch the repository `Actions` tab and wait for `Deploy to GitHub Pages` to succeed.
-- After success, verify the live site at your Pages URL to confirm the post is removed.
+- Watch the repository `Actions` tab and wait for `Publish the site` to succeed.
+- After success, verify https://ezrashively.com to confirm the post is removed.
 
 7. Rollback (if needed)
 

@@ -1,9 +1,10 @@
 # Now
 
-Last updated 2026-12-25. Read this first, then `CLAUDE.md`. Why things are the way they are: `docs/look-decisions.md`.
+Last updated 2026-12-28. Read this first, then `CLAUDE.md`. Why things are the way they are: `docs/look-decisions.md`.
 
 ## Not done
 
+- **The site moved from GitHub Pages to Cloudflare on 2026-12-28.** GitHub Pages still gets every build as the way back. Switch it off a week later: remove the `deploy` job and the upload step from `.github/workflows/deploy.yml`.
 - **Branch `docs/handoff-2026-12-21` not merged on purpose:** `docs/NOW.md` replaces it, and its `npm ci` advice conflicts with main. Delete it when convenient.
 - **CI still runs `npm install`, not `npm ci`** (`.github/workflows/deploy.yml`), because `npm ci` fails on the current lock file.
 

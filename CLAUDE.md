@@ -2,7 +2,7 @@
 
 ## Project
 
-Personal site for Ezra Shively Stjärna. A consulting/portfolio page built in Astro, deployed to GitHub Pages at https://ezrashively.com (the site root, since 2026-06-10).
+Personal site for Ezra Shively Stjärna. A consulting/portfolio page built in Astro, served by Cloudflare at https://ezrashively.com (the site root, since 2026-06-10).
 
 Design principle: **Great design is invisible.**
 
@@ -16,7 +16,7 @@ As of 2026-12-24:
 
 - The rebuild on Fournee is **live**: `main` holds it, and a push to `main` publishes the site.
 - The private admin page is online at `admin.ezrashively.com`. It publishes to `main`.
-- `/work-with-me` is part of this repo's GitHub Pages build like every other page. `collab-deploy/` is an old separate copy that the build does not use.
+- `/work-with-me` is part of this repo's build like every other page. `collab-deploy/` is an old separate copy that the build does not use.
 
 ---
 
@@ -141,7 +141,7 @@ The reasoning behind it (voice, facts, numbers, what was cut and why) is in `Web
 - **All page content** lives in `src/config.ts` exports — never hardcoded in `.astro` files
 - **Types** in `src/types/config.ts` — follow existing patterns (`AboutPageContent`, `ResumeItem`)
 - **Base path** is `/` (none). The site moved to ezrashively.com on 2026-06-10; never add `/superlite_v2/` to URLs or asset references
-- **Deploy**: a push to `main` publishes the site through GitHub Actions. Run `npm run build` first. Pushing any other branch publishes nothing. Vercel is NOT connected.
+- **Deploy**: a push to `main` publishes the site: GitHub Actions checks the look, builds, and sends the result to the Cloudflare Worker `ezrashively-site` (`wrangler.jsonc`, `cloudflare/worker.js`). Keep the file name `deploy.yml`: the look admin watches it. Compare a build with the live site: `node cloudflare/compare.mjs https://ezrashively.com`. Run `npm run build` first. Pushing any other branch publishes nothing. Vercel is NOT connected.
 - **Install** with `npm install`; `npm ci` fails on the current lock file
 - **Layout.astro** wraps all existing pages — `/work-with-me` uses its own standalone layout (no Layout.astro, no nav bar by design)
 - `WorkWithMePageContent` type uses `opening: string[]` (array of beats) and `services: ServiceItem[]`

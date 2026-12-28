@@ -1,6 +1,6 @@
 # Ezra Shively Stjärna Portfolio
 
-[![Deploy to GitHub Pages](https://github.com/ezrashivelystjarna/superlite/actions/workflows/deploy.yml/badge.svg)](https://github.com/ezrashivelystjarna/superlite/actions/workflows/deploy.yml)
+[![Publish the site](https://github.com/ezrashivelystjarna/superlite/actions/workflows/deploy.yml/badge.svg)](https://github.com/ezrashivelystjarna/superlite/actions/workflows/deploy.yml)
 
 > A minimal, modern portfolio website for process engineering and product design work.
 
