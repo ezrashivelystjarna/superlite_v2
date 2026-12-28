@@ -1,0 +1,18 @@
+{
+  // The public site on Cloudflare. GitHub Actions builds it and runs `wrangler deploy` on every push to main
+  // (.github/workflows/deploy.yml). The admin page is a separate Worker: admin/wrangler.jsonc.
+  // The addresses (ezrashively.com and www) are attached once, by hand, so the publishing key needs no DNS rights.
+  "name": "ezrashively-site",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

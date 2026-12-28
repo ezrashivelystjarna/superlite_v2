@@ -1,4 +1,6 @@
-name: Deploy to GitHub Pages
+# Publishes ezrashively.com on every push to main: the blog app, the look admin and a plain push all end here.
+# The look admin follows this file by name; renaming it blinds the admin.
+name: Publish the site
 
 on:
   push:
@@ -30,6 +32,14 @@ jobs:
 
       - name: Build Site
         run: npm run build
+
+      - name: Publish to Cloudflare
+        run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # The old home, kept up to date as the way back until it is switched off.
 
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3

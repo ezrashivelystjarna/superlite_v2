@@ -307,3 +307,10 @@ export const workWithMePageContent: WorkWithMePageContent = {
     label: "Call or text",
   },
 };
+
+// Shown for an address that does not exist.
+export const notFoundPageContent = {
+  seo: { title: "Page not found | Ezra Shively Stjärna", description: "This page does not exist.", image: identity.logo },
+  heading: "Page not found",
+  homeLink: "Go to the home page",
+};

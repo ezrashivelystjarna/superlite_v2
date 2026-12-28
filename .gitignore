@@ -37,3 +37,6 @@ me_mesh_3.png
 .temp-uploads/
 _uploads/
 **/_uploads/
+
+# Cloudflare tool files
+.wrangler/

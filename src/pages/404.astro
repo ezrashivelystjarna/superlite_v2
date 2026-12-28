@@ -1,0 +1,13 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { notFoundPageContent } from "../config";
+
+const { seo, heading, homeLink } = notFoundPageContent;
+---
+
+<Layout seo={seo}>
+  <section class="mt-10 max-w-2xl mx-auto px-6 pb-20">
+    <h1 class="fd-heading-xl mb-3">{heading}</h1>
+    <p class="fd-body"><a href="/" class="underline">{homeLink}</a></p>
+  </section>
+</Layout>
